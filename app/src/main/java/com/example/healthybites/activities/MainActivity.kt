@@ -1,11 +1,12 @@
 // The Menu (Home Screen) - Fetches 'menu_items' collection
-package com.example.healthybites
+package com.example.healthybites.activities
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.healthybites.R
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
