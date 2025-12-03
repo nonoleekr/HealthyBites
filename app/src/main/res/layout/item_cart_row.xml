@@ -24,4 +24,12 @@
         android:textColor="@color/purple_700"
         android:textStyle="bold" />
 
+    <ImageView
+        android:id="@+id/btnDelete"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@android:drawable/ic_menu_delete"
+        app:tint="#F44336"
+        android:contentDescription="Remove Item"
+        xmlns:app="http://schemas.android.com/apk/res-auto"/>
 </LinearLayout>

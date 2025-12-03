@@ -31,7 +31,12 @@ class CartActivity : AppCompatActivity() {
 
         // Setup List
         recyclerCart?.layoutManager = LinearLayoutManager(this)
-        adapter = CartAdapter(this, CartManager.getItems())
+
+        // UPDATED LINE: We pass a lambda function { updateTotal() }
+        adapter = CartAdapter(this, CartManager.getItems()) {
+            updateTotal() // This runs whenever an item is deleted
+        }
+
         recyclerCart?.adapter = adapter
 
         // Update Total Text
@@ -53,8 +58,7 @@ class CartActivity : AppCompatActivity() {
     }
 
     private fun placeOrder() {
-        val user = FirebaseAuth.getInstance().currentUser
-        if (user == null) return
+        val user = FirebaseAuth.getInstance().currentUser ?: return
 
         val db = FirebaseFirestore.getInstance()
 

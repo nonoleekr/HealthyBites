@@ -11,6 +11,11 @@ object CartManager {
         cartItems.add(item)
     }
 
+    // Remove item
+    fun removeItem(item: FoodItem) {
+        cartItems.remove(item)
+    }
+
     // Get all items
     fun getItems(): MutableList<FoodItem> {
         return cartItems
