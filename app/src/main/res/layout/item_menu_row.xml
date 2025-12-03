@@ -12,7 +12,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Placeholder Image (Gray Box) -->
         <ImageView
             android:id="@+id/imgFood"
             android:layout_width="match_parent"
@@ -25,6 +24,21 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvFoodCode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="----"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/purple_700"
+                android:background="#EDE7F6"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:layout_marginBottom="4dp"/>
 
             <TextView
                 android:id="@+id/tvFoodName"

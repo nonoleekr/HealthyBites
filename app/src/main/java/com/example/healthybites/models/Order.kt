@@ -3,12 +3,13 @@ package com.example.healthybites.models
 import java.util.Date
 
 class Order {
+    var orderId: String? = null
     var userId: String? = null
     var totalAmount: Double = 0.0
     var date: Date? = null
-    var items: List<String>? = null // List of food names
+    var items: List<String>? = null
 
-    // Empty constructor for Firebase
+    // Empty constructor required for Firebase
     constructor()
 
     constructor(userId: String?, totalAmount: Double, date: Date?, items: List<String>?) {

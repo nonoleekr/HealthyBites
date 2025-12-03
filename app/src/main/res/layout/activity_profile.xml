@@ -35,7 +35,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            android:text="Tap to change photo (Simulated)"
+            android:text="Tap to change photo"
             android:textSize="12sp" />
 
         <!-- Form Fields -->

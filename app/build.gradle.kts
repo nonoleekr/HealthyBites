@@ -66,6 +66,7 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-auth")      // For Login/Register
     implementation("com.google.firebase:firebase-firestore") // For storing User Details (Phone/Name)
+    // implementation ("com.google.firebase:firebase-storage") // For storing User Profile Picture
 
     // Glide (Image Loading Library)
     implementation("com.github.bumptech.glide:glide:4.16.0")

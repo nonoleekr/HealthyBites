@@ -11,11 +11,10 @@ import com.example.healthybites.R
 import com.example.healthybites.models.FoodItem
 import com.example.healthybites.utils.CartManager
 
-// Updated constructor to accept a 'onItemClick' callback
 class CartAdapter(
     private val context: Context,
     private val cartList: MutableList<FoodItem>,
-    private val onCartChanged: () -> Unit // This is a "Callback" function
+    private val onCartChanged: () -> Unit
 ) : RecyclerView.Adapter<CartAdapter.CartViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CartViewHolder {
@@ -25,18 +24,14 @@ class CartAdapter(
 
     override fun onBindViewHolder(holder: CartViewHolder, position: Int) {
         val item = cartList[position]
+
+        holder.tvCode.text = item.id
         holder.tvName.text = item.name
         holder.tvPrice.text = String.format("RM %.2f", item.price)
 
-        // Delete Button
         holder.btnDelete.setOnClickListener {
-            // 1. Remove from Data
             CartManager.removeItem(item)
-
-            // 2. Refresh List
             notifyDataSetChanged()
-
-            // 3. Tell Activity to update the Total Price text
             onCartChanged()
         }
     }
@@ -46,8 +41,9 @@ class CartAdapter(
     }
 
     class CartViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        var tvCode: TextView = itemView.findViewById(R.id.tvCartItemCode)
         var tvName: TextView = itemView.findViewById(R.id.tvCartItemName)
         var tvPrice: TextView = itemView.findViewById(R.id.tvCartItemPrice)
-        var btnDelete: ImageView = itemView.findViewById(R.id.btnDelete) // Find the delete button
+        var btnDelete: ImageView = itemView.findViewById(R.id.btnDelete)
     }
 }

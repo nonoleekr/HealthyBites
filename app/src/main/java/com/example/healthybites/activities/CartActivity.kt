@@ -13,6 +13,7 @@ import com.example.healthybites.utils.CartManager
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.util.Date
+import java.util.HashMap
 
 class CartActivity : AppCompatActivity() {
 
@@ -32,17 +33,15 @@ class CartActivity : AppCompatActivity() {
         // Setup List
         recyclerCart?.layoutManager = LinearLayoutManager(this)
 
-        // UPDATED LINE: We pass a lambda function { updateTotal() }
+        // Initialize Adapter with Callback to update total when item is deleted
         adapter = CartAdapter(this, CartManager.getItems()) {
-            updateTotal() // This runs whenever an item is deleted
+            updateTotal()
         }
-
         recyclerCart?.adapter = adapter
 
-        // Update Total Text
+        // Initial total calculation
         updateTotal()
 
-        // Checkout Logic
         btnCheckout?.setOnClickListener {
             if (CartManager.getItems().isEmpty()) {
                 Toast.makeText(this, "Cart is empty!", Toast.LENGTH_SHORT).show()
@@ -58,30 +57,30 @@ class CartActivity : AppCompatActivity() {
     }
 
     private fun placeOrder() {
-        val user = FirebaseAuth.getInstance().currentUser ?: return
+        val user = FirebaseAuth.getInstance().currentUser
+        if (user == null) return
 
         val db = FirebaseFirestore.getInstance()
 
-        // Prepare Order Data
         val orderMap = HashMap<String, Any>()
         orderMap["userId"] = user.uid
         orderMap["totalAmount"] = CartManager.getTotalPrice()
-        orderMap["date"] = Date() // Current timestamp
+        orderMap["date"] = Date()
 
-        // Save list of item names for reference
+        // --- SIMPLE LOGIC: Save only Names ---
         val itemNames = ArrayList<String>()
         for (item in CartManager.getItems()) {
             itemNames.add(item.name ?: "Unknown")
         }
         orderMap["items"] = itemNames
+        // -------------------------------------
 
-        // Write to Firestore
         db.collection("orders")
             .add(orderMap)
             .addOnSuccessListener {
                 Toast.makeText(this, "Order Placed Successfully!", Toast.LENGTH_LONG).show()
                 CartManager.clearCart()
-                finish() // Close cart and go back to menu
+                finish() // Close cart and return to menu
             }
             .addOnFailureListener { e ->
                 Toast.makeText(this, "Order Failed: " + e.message, Toast.LENGTH_SHORT).show()
