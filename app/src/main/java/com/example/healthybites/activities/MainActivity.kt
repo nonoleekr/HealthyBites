@@ -32,7 +32,7 @@ class MainActivity : AppCompatActivity() {
         recyclerView = findViewById(R.id.recyclerViewMenu)
         progressBar = findViewById(R.id.progressBar)
 
-        // 1. Setup History Button (NEW)
+        // 1. Setup History Button
         findViewById<View>(R.id.btnHistory).setOnClickListener {
             startActivity(Intent(this@MainActivity, HistoryActivity::class.java))
         }
@@ -53,7 +53,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Setup RecyclerView
+        // 4. Setup Profile Button
+        findViewById<View>(R.id.btnProfile).setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
+        }
+
+        // 5. Setup RecyclerView
         recyclerView?.layoutManager = LinearLayoutManager(this)
         adapter = MenuAdapter(this, foodList)
         recyclerView?.adapter = adapter

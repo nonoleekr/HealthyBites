@@ -1,6 +1,5 @@
 package com.example.healthybites.activities
 
-import com.example.healthybites.R
 import android.content.Intent
 import android.os.Bundle
 import android.text.TextUtils
@@ -10,8 +9,8 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.healthybite.models.User
-import com.example.healthybites.activities.LoginActivity
+import com.example.healthybites.R
+import com.example.healthybites.models.User
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.gms.tasks.OnFailureListener
 import com.google.android.gms.tasks.OnSuccessListener
@@ -80,13 +79,13 @@ class RegisterActivity : AppCompatActivity() {
         // 2. Create User in Firebase Auth
         mAuth!!.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener(OnCompleteListener { task: Task<AuthResult?>? ->
-                if (task!!.isSuccessful()) {
-                    val firebaseUser = mAuth!!.getCurrentUser()
-                    saveUserToFirestore(firebaseUser!!.getUid(), name, email, phone)
+                if (task!!.isSuccessful) {
+                    val firebaseUser = mAuth!!.currentUser
+                    saveUserToFirestore(firebaseUser!!.uid, name, email, phone)
                 } else {
                     Toast.makeText(
                         this@RegisterActivity,
-                        "Registration Failed: " + task.getException()!!.message,
+                        "Registration Failed: " + task.exception!!.message,
                         Toast.LENGTH_LONG
                     ).show()
                 }

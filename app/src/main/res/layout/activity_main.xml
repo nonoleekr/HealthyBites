@@ -24,7 +24,17 @@
             android:textSize="20sp"
             android:textStyle="bold" />
 
-        <!-- NEW: History Button -->
+        <!-- NEW: Profile Button (Person Icon) -->
+        <ImageView
+            android:id="@+id/btnProfile"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="16dp"
+            android:contentDescription="Profile"
+            android:src="@android:drawable/ic_menu_myplaces"
+            app:tint="@color/white" />
+
+        <!-- History Button -->
         <ImageView
             android:id="@+id/btnHistory"
             android:layout_width="28dp"

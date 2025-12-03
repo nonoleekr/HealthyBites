@@ -1,4 +1,4 @@
-package com.example.healthybite.models
+package com.example.healthybites.models
 
 class User {
     // Getters
