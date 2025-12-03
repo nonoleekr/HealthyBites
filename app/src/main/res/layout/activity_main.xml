@@ -11,6 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/purple_500"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="16dp">
 
@@ -22,6 +23,16 @@
             android:textColor="@color/white"
             android:textSize="20sp"
             android:textStyle="bold" />
+
+        <!-- NEW: History Button -->
+        <ImageView
+            android:id="@+id/btnHistory"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="16dp"
+            android:contentDescription="Order History"
+            android:src="@android:drawable/ic_menu_recent_history"
+            app:tint="@color/white" />
 
         <!-- Logout Button -->
         <ImageView
@@ -50,7 +61,7 @@
         android:layout_centerInParent="true"
         android:visibility="gone" />
 
-    <!-- NEW: View Cart Button (Floating at bottom right) -->
+    <!-- View Cart Button (Floating at bottom right) -->
     <Button
         android:id="@+id/btnViewCart"
         android:layout_width="wrap_content"
