@@ -27,9 +27,18 @@ class MenuAdapter(private val context: Context, private var foodList: MutableLis
         holder.tvDesc.text = item.description
         holder.tvPrice.text = String.format("RM %.2f", item.price)
 
-        // --- UPDATED LOGIC HERE ---
+        // --- NEW: Load Image using Glide ---
+        if (item.imageUrl != null && item.imageUrl!!.isNotEmpty()) {
+            com.bumptech.glide.Glide.with(context)
+                .load(item.imageUrl)
+                .placeholder(android.R.drawable.ic_menu_gallery) // Show this while loading
+                .error(android.R.drawable.ic_delete) // Show this if URL is wrong
+                .into(holder.imgFood)
+        }
+        // -----------------------------------
+
         holder.btnAdd.setOnClickListener {
-            CartManager.addItem(item) // Add to Singleton
+            CartManager.addItem(item)
             Toast.makeText(context, "Added " + item.name + " to Cart", Toast.LENGTH_SHORT).show()
         }
     }
@@ -42,6 +51,7 @@ class MenuAdapter(private val context: Context, private var foodList: MutableLis
         var tvName: TextView = itemView.findViewById(R.id.tvFoodName)
         var tvDesc: TextView = itemView.findViewById(R.id.tvFoodDesc)
         var tvPrice: TextView = itemView.findViewById(R.id.tvFoodPrice)
+        var imgFood: android.widget.ImageView = itemView.findViewById(R.id.imgFood)
         var btnAdd: Button = itemView.findViewById(R.id.btnAddCart)
     }
 }

@@ -64,8 +64,11 @@ dependencies {
     // TODO: Add the dependencies for Firebase products you want to use
     // When using the BoM, don't specify versions in Firebase dependencies
     implementation("com.google.firebase:firebase-analytics")
-    implementation ("com.google.firebase:firebase-auth")      // For Login/Register
-    implementation ("com.google.firebase:firebase-firestore") // For storing User Details (Phone/Name)
+    implementation("com.google.firebase:firebase-auth")      // For Login/Register
+    implementation("com.google.firebase:firebase-firestore") // For storing User Details (Phone/Name)
+
+    // Glide (Image Loading Library)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
     // Add the dependencies for any other desired Firebase products
     // https://firebase.google.com/docs/android/setup#available-libraries
 }
