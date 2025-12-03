@@ -1,21 +1,17 @@
 package com.example.healthybites.models
 
 class FoodItem {
-    // Getters
-    var id: String? = null // Firestore Document ID
-        private set
+    // 1. Properties (Public so Firebase and Adapter can access them)
+    var id: String? = null
     var name: String? = null
-        private set
     var description: String? = null
-        private set
     var price: Double = 0.0
-        private set
-    var imageUrl: String? = null // We will use a placeholder URL for now
-        private set
+    var imageUrl: String? = null
 
-    // ⚠️ CRITICAL: Firebase needs an empty constructor
+    // 2. Empty Constructor (REQUIRED for Firebase)
     constructor()
 
+    // 3. Full Constructor (For manual creation)
     constructor(
         id: String?,
         name: String?,

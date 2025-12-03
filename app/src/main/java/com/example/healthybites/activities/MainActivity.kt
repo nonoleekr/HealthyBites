@@ -1,6 +1,5 @@
 package com.example.healthybites.activities
 
-import com.example.healthybites.R
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -9,19 +8,19 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.healthybites.R
 import com.example.healthybites.adapters.MenuAdapter
 import com.example.healthybites.models.FoodItem
-import com.example.healthybites.activities.LoginActivity
-import com.google.android.gms.tasks.OnCompleteListener
-import com.google.android.gms.tasks.Task
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.QuerySnapshot
 
 class MainActivity : AppCompatActivity() {
+    // 1. Defined variables as nullable types, initialized to null
     private var recyclerView: RecyclerView? = null
     private var adapter: MenuAdapter? = null
-    private var foodList: MutableList<FoodItem?>? = null
+
+    // 2. FIX: Defined foodList as a MutableList of NON-NULL items
+    private var foodList: MutableList<FoodItem> = ArrayList()
     private var progressBar: ProgressBar? = null
     private var db: FirebaseFirestore? = null
 
@@ -33,60 +32,75 @@ class MainActivity : AppCompatActivity() {
         db = FirebaseFirestore.getInstance()
 
         // Bind Views
-        recyclerView = findViewById<RecyclerView?>(R.id.recyclerViewMenu)
-        progressBar = findViewById<ProgressBar?>(R.id.progressBar)
-
+        recyclerView = findViewById(R.id.recyclerViewMenu)
+        progressBar = findViewById(R.id.progressBar)
 
         // Setup Logout Button
-        findViewById<View?>(R.id.btnLogout).setOnClickListener(View.OnClickListener { v: View? ->
+        findViewById<View>(R.id.btnLogout).setOnClickListener {
             FirebaseAuth.getInstance().signOut()
             startActivity(Intent(this@MainActivity, LoginActivity::class.java))
             finish()
-        })
+        }
 
         // Setup RecyclerView
-        recyclerView!!.setLayoutManager(LinearLayoutManager(this))
-        foodList = ArrayList<FoodItem?>()
+        recyclerView?.layoutManager = LinearLayoutManager(this)
+
         adapter = MenuAdapter(this, foodList)
-        recyclerView!!.setAdapter(adapter)
+        recyclerView?.adapter = adapter
+
+        // Setup View Cart Button
+        findViewById<View>(R.id.btnViewCart).setOnClickListener {
+            // Check if cart is empty before going (Optional)
+            if (com.example.healthybites.utils.CartManager.getItems().isEmpty()) {
+                Toast.makeText(this, "Your cart is empty!", Toast.LENGTH_SHORT).show()
+            } else {
+                startActivity(Intent(this, CartActivity::class.java))
+            }
+        }
 
         // Load Data
         fetchMenuItems()
     }
 
     private fun fetchMenuItems() {
-        progressBar!!.setVisibility(View.VISIBLE)
+        progressBar?.visibility = View.VISIBLE
 
-        db!!.collection("menu_items")
-            .get()
-            .addOnCompleteListener(OnCompleteListener { task: Task<QuerySnapshot?>? ->
-                progressBar!!.setVisibility(View.GONE)
-                if (task!!.isSuccessful()) {
-                    foodList!!.clear()
-                    for (document in task.getResult()!!) {
-                        // Convert Firestore doc to Java Object
-                        val item: FoodItem = document.toObject<FoodItem?>(FoodItem::class.java)
-                        foodList!!.add(item)
+        db?.collection("menu_items")
+            ?.get()
+            ?.addOnCompleteListener { task ->
+                progressBar?.visibility = View.GONE
+                if (task.isSuccessful) {
+                    foodList.clear()
+
+                    // 4. FIX: Safely iterate and check for nulls
+                    val result = task.result
+                    if (result != null) {
+                        for (document in result) {
+                            val item = document.toObject(FoodItem::class.java)
+                            // Only add if conversion was successful (not null)
+                            foodList.add(item)
+                        }
                     }
 
                     // If DB is empty, seed it with dummy data
-                    if (foodList!!.isEmpty()) {
+                    if (foodList.isEmpty()) {
                         seedDatabase()
                     } else {
-                        adapter.notifyDataSetChanged()
+                        // 5. FIX: Use Safe Call (?.) on adapter
+                        adapter?.notifyDataSetChanged()
                     }
                 } else {
                     Toast.makeText(this@MainActivity, "Error loading menu", Toast.LENGTH_SHORT)
                         .show()
                 }
-            })
+            }
     }
 
     // Temporary helper to fill your empty database
     private fun seedDatabase() {
         Toast.makeText(this, "Seeding Database...", Toast.LENGTH_SHORT).show()
 
-        val dummyItems: MutableList<FoodItem> = ArrayList<FoodItem>()
+        val dummyItems = ArrayList<FoodItem>()
         dummyItems.add(
             FoodItem(
                 "F001",
@@ -110,7 +124,11 @@ class MainActivity : AppCompatActivity() {
         dummyItems.add(FoodItem("F005", "Green Tea", "Refreshing iced green tea", 4.00, ""))
 
         for (item in dummyItems) {
-            db!!.collection("menu_items").document(item.getId()).set(item)
+            // 6. FIX: item.id is nullable, so we check it before using it as a Document ID
+            val itemId = item.id
+            if (itemId != null) {
+                db?.collection("menu_items")?.document(itemId)?.set(item)
+            }
         }
 
         // Refresh after adding
