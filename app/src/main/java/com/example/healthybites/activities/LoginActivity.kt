@@ -3,14 +3,13 @@ package com.example.healthybites.activities
 import com.example.healthybites.R
 import android.content.Intent
 import android.os.Bundle
-import android.text.TextUtils
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.healthybites.activities.RegisterActivity
+import com.example.healthybites.utils.AccountRules
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.gms.tasks.Task
 import com.google.firebase.auth.AuthResult
@@ -53,10 +52,11 @@ class LoginActivity : AppCompatActivity() {
 
     private fun loginUser() {
         val email = etEmail!!.getText().toString().trim { it <= ' ' }
-        val password = etPassword!!.getText().toString().trim { it <= ' ' }
+        val password = AccountRules.cleanPassword(etPassword!!.getText().toString())
 
-        if (TextUtils.isEmpty(email) || TextUtils.isEmpty(password)) {
-            Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
+        val error = AccountRules.signInError(email, password)
+        if (error != null) {
+            Toast.makeText(this, error, Toast.LENGTH_SHORT).show()
             return
         }
 

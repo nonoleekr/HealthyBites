@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.healthybites.R
 import com.example.healthybites.adapters.MenuAdapter
 import com.example.healthybites.models.FoodItem
+import com.example.healthybites.utils.CartManager
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -40,13 +41,15 @@ class MainActivity : AppCompatActivity() {
         // 2. Setup Logout Button
         findViewById<View>(R.id.btnLogout).setOnClickListener {
             FirebaseAuth.getInstance().signOut()
+            // The next person to sign in must not inherit this cart
+            CartManager.clearCart()
             startActivity(Intent(this@MainActivity, LoginActivity::class.java))
             finish()
         }
 
         // 3. Setup View Cart Button
         findViewById<View>(R.id.btnViewCart).setOnClickListener {
-            if (com.example.healthybites.utils.CartManager.getItems().isEmpty()) {
+            if (CartManager.getItems().isEmpty()) {
                 Toast.makeText(this, "Your cart is empty!", Toast.LENGTH_SHORT).show()
             } else {
                 startActivity(Intent(this, CartActivity::class.java))
