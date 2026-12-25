@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      # The real google-services.json is private and not in this repository.
+      # The build only needs a file of the right shape, so these are made-up
+      # values. An app built with them can't reach Firebase.
+      - name: Create a stand-in Firebase file
+        run: |
+          cat > app/google-services.json <<'JSON'
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "healthybites-ci"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                  "android_client_info": { "package_name": "com.example.healthybites" }
+                },
+                "api_key": [{ "current_key": "not-a-real-key" }]
+              }
+            ],
+            "configuration_version": "1"
+          }
+          JSON
+      - run: bash ./gradlew testDebugUnitTest assembleDebug
