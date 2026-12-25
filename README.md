@@ -110,6 +110,16 @@ HealthyBites/
 └── README.md
 ```
 
+## Running the Tests
+
+```bash
+./gradlew testDebugUnitTest
+```
+
+On Windows, use `gradlew.bat testDebugUnitTest`. These are unit tests: they check the cart totals, the saved order and the account form rules on your computer, without a phone or emulator. You still need `app/google-services.json` in place, because the build reads it.
+
+GitHub runs the same tests and builds the debug app for every pull request (`.github/workflows/tests.yml`), using a stand-in Firebase file.
+
 ## Building for Release
 
 To create a release build:

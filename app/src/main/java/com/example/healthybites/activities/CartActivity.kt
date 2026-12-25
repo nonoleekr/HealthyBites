@@ -13,7 +13,6 @@ import com.example.healthybites.utils.CartManager
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.util.Date
-import java.util.HashMap
 
 class CartActivity : AppCompatActivity() {
 
@@ -62,27 +61,18 @@ class CartActivity : AppCompatActivity() {
 
         val db = FirebaseFirestore.getInstance()
 
-        val orderMap = HashMap<String, Any>()
-        orderMap["userId"] = user.uid
-        orderMap["totalAmount"] = CartManager.getTotalPrice()
-        orderMap["date"] = Date()
-
-        // --- SIMPLE LOGIC: Save only Names ---
-        val itemNames = ArrayList<String>()
-        for (item in CartManager.getItems()) {
-            itemNames.add(item.name ?: "Unknown")
-        }
-        orderMap["items"] = itemNames
-        // -------------------------------------
+        // A second tap while saving would place the order twice
+        btnCheckout?.isEnabled = false
 
         db.collection("orders")
-            .add(orderMap)
+            .add(CartManager.createOrder(user.uid, Date()))
             .addOnSuccessListener {
                 Toast.makeText(this, "Order Placed Successfully!", Toast.LENGTH_LONG).show()
                 CartManager.clearCart()
                 finish() // Close cart and return to menu
             }
             .addOnFailureListener { e ->
+                btnCheckout?.isEnabled = true
                 Toast.makeText(this, "Order Failed: " + e.message, Toast.LENGTH_SHORT).show()
             }
     }

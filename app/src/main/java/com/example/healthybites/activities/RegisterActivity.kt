@@ -2,7 +2,6 @@ package com.example.healthybites.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.text.TextUtils
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -11,6 +10,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.healthybites.R
 import com.example.healthybites.models.User
+import com.example.healthybites.utils.AccountRules
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.gms.tasks.OnFailureListener
 import com.google.android.gms.tasks.OnSuccessListener
@@ -59,20 +59,12 @@ class RegisterActivity : AppCompatActivity() {
         val name = etName!!.getText().toString().trim { it <= ' ' }
         val phone = etPhone!!.getText().toString().trim { it <= ' ' }
         val email = etEmail!!.getText().toString().trim { it <= ' ' }
-        val password = etPassword!!.getText().toString().trim { it <= ' ' }
+        val password = AccountRules.cleanPassword(etPassword!!.getText().toString())
 
         // 1. Validation
-        if (TextUtils.isEmpty(name) || TextUtils.isEmpty(phone) || TextUtils.isEmpty(email) || TextUtils.isEmpty(
-                password
-            )
-        ) {
-            Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        if (password.length < 6) {
-            Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT)
-                .show()
+        val error = AccountRules.registrationError(name, phone, email, password)
+        if (error != null) {
+            Toast.makeText(this, error, Toast.LENGTH_SHORT).show()
             return
         }
 

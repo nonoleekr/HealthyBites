@@ -14,6 +14,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.example.healthybites.R
+import com.example.healthybites.utils.AccountRules
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.io.ByteArrayOutputStream
@@ -122,7 +123,7 @@ class ProfileActivity : AppCompatActivity() {
         val userId = auth.currentUser?.uid ?: return
         val newName = etName?.text.toString()
         val newPhone = etPhone?.text.toString()
-        val newPassword = etPassword?.text.toString()
+        val newPassword = AccountRules.cleanPassword(etPassword?.text.toString())
 
         val userMap = HashMap<String, Any>()
         userMap["name"] = newName
@@ -144,10 +145,11 @@ class ProfileActivity : AppCompatActivity() {
 
         // Update Password
         if (newPassword.isNotEmpty()) {
-            if (newPassword.length >= 6) {
+            val error = AccountRules.passwordError(newPassword)
+            if (error == null) {
                 auth.currentUser?.updatePassword(newPassword)
             } else {
-                Toast.makeText(this, "Password too short", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, error, Toast.LENGTH_SHORT).show()
             }
         }
     }
